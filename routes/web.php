@@ -56,3 +56,11 @@ Route::get('/mentor/izin', [IzinController::class, 'izinMentor'])->name('izin.iz
 // Optional untuk approve/deny
 Route::post('/dashboard/izin/setujui/{id}', [IzinController::class, 'setujui'])->name('izin.setujui');
 Route::post('/dashboard/izin/tolak/{id}', [IzinController::class, 'tolak'])->name('izin.tolak');
+
+use App\Http\Controllers\ProfilController;
+
+
+Route::get('/dashboard/profil', [ProfilController::class, 'index'])->name('profil.index');
+Route::post('/dashboard/profil', [ProfilController::class, 'update'])->name('profil.update');
+Route::post('/dashboard/profil/hapus', [ProfilController::class, 'destroy'])->name('profil.destroy');
+

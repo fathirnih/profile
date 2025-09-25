@@ -39,7 +39,18 @@
           <a class="nav-link text-white" href="{{ route('izin.index') }}">
             <i class="bi bi-file-earmark-text"></i> Pengajuan Izin
           </a>
-        </li>
+        <li class="nav-item">
+  <a class="nav-link" href="{{ route('profil.index') }}">
+    <img src="{{ Auth::user()->foto
+                ? asset('storage/' . Auth::user()->foto) 
+                : asset('images/default.png') }}"
+         alt="Foto Profil"
+         class="rounded-circle"
+         width="40" height="40"
+         style="object-fit: cover;">
+  </a>
+</li>
+
         <li class="nav-item">
           <form method="POST" action="{{ route('logout') }}">
             @csrf
